@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Cinzel, Cormorant_Garamond, } from "next/font/google";
 import "./globals.css";
+import { MantineProvider } from "@mantine/core";
+import '@mantine/core/styles.css';
+import { createTheme } from '@mantine/core'
+import TitleBlock from "@/components/title/TitleBlock";
+import Navbar from "@/components/navigation/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -11,6 +16,18 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const theme = createTheme({
+  colors: {
+    sand: ['#E6D5B8', '#E6D5B8', '#E6D5B8', '#E6D5B8', '#E6D5B8', '#E6D5B8', '#E6D5B8', '#E6D5B8','#E6D5B8', '#E6D5B8'],
+    gold: ['#C8A54B'],
+    blood: ['#001c7aff', '#7A0000', '#7A0000', '#7A0000', '#7A0000', '#7A0000', '#7A0000', '#7A0000', '#7A0000', '#7A0000'],
+    charcoal: ['#0F0F10'],
+  },
+  primaryColor: 'blood',
+  fontFamily: 'Cormorant Garamond, serif',
+  headings: { fontFamily: 'Cinzel, serif' },
+})
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -27,8 +44,13 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <MantineProvider theme={theme} defaultColorScheme="dark">
+        <Navbar/>
         {children}
+        </MantineProvider>
       </body>
     </html>
   );
 }
+
+
